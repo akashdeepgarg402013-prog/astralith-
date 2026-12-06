@@ -1,0 +1,32 @@
+ASTRALITH - COMPLETE SOURCE, VERSION 8
+Exported: 6 December 2026
+Source revision: ec3b1fdd6393310dc5a2d4c60ae7a5fa2c4f28d6
+
+Includes the current missions, models, survival systems, adjustable graphics,
+audio, character animation, assets, documentation, and automated tests.
+
+RUN LOCALLY
+1. Extract the ZIP. Open a terminal inside the Astralith folder.
+2. With Python installed, run:
+   Windows: py -m http.server 8000 --bind 127.0.0.1 --directory dist
+   macOS/Linux: python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+3. Open http://localhost:8000 in your browser.
+4. Press Ctrl+C in the terminal to stop the server.
+
+Do not double-click dist/index.html. The game needs an HTTP server.
+A desktop browser with WebGL 2 and hardware acceleration is required.
+No npm install, API keys, paid services, or build step are needed to play.
+Read README.md for controls and SCIENCE.md for modelling limits.
+
+TESTS
+With Node.js 20 or newer installed, run: npm test
+Tests cover game logic and model structure; GPU visuals are not verified.
+
+CONTROLS
+WASD: move / flight thrust and strafe. Drag: look / steer.
+E: interact / board / land. F: scan. B: mission equipment / debrief.
+J: Mission Control. Shift: sprint / boost. Space: jump / brake in flight.
+Q/R: vertical flight / atmospheric probe depth. M/G: paused system / galaxy view.
+Esc: pause. Use the top bar for graphics settings and sound.
+
+Your browser's saved expedition is not included in this source export.
