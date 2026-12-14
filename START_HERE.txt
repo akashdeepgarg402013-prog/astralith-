@@ -1,32 +1,30 @@
-ASTRALITH - COMPLETE SOURCE, VERSION 8
-Exported: 6 December 2026
-Source revision: ec3b1fdd6393310dc5a2d4c60ae7a5fa2c4f28d6
+STARFOUNDRY  /  ODYSSEY PROGRAM                                    v10.0
 
-Includes the current missions, models, survival systems, adjustable graphics,
-audio, character animation, assets, documentation, and automated tests.
+PLAY THE SOURCE EDITION
+1. Extract the ZIP. Open the Starfoundry folder containing package.json.
+2. In that folder, open a terminal and run npm run dev with Node.js 22+.
+3. Visit http://localhost:8000 in a desktop browser with WebGL 2 enabled.
+4. To stop the server, press Ctrl+C in the terminal.
 
-RUN LOCALLY
-1. Extract the ZIP. Open a terminal inside the Astralith folder.
-2. With Python installed, run:
-   Windows: py -m http.server 8000 --bind 127.0.0.1 --directory dist
-   macOS/Linux: python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-3. Open http://localhost:8000 in your browser.
-4. Press Ctrl+C in the terminal to stop the server.
+The game runs directly from dist/ with no install or build. Opening
+dist/index.html directly will block its modules. If you downloaded the
+separate Starfoundry_v10_Play.html, just double-click that file instead.
 
-Do not double-click dist/index.html. The game needs an HTTP server.
-A desktop browser with WebGL 2 and hardware acceleration is required.
-No npm install, API keys, paid services, or build step are needed to play.
-Read README.md for controls and SCIENCE.md for modelling limits.
+FIRST FLIGHT
+Choose New expedition. Walk forward toward the workbench with W, press E,
+then click all six modules. Return to the outpost, walk to the launch pad
+and press E to board. Once in space, press T to face the mission marker.
+Let the ship align, then use W. Leave boost off on detours.
+Hold Space to brake. The first satellite needs
+a speed under 2 units/s and a distance of 6 units or less. Press B and
+hold position until recovery completes.
 
-TESTS
-With Node.js 20 or newer installed, run: npm test
-Tests cover game logic and model structure; GPU visuals are not verified.
+Planets and the satellite move. Speed is relative to the indicated body.
+Near Echo One, braking matches the satellite velocity.
 
-CONTROLS
-WASD: move / flight thrust and strafe. Drag: look / steer.
-E: interact / board / land. F: scan. B: mission equipment / debrief.
-J: Mission Control. Shift: sprint / boost. Space: jump / brake in flight.
-Q/R: vertical flight / atmospheric probe depth. M/G: paused system / galaxy view.
-Esc: pause. Use the top bar for graphics settings and sound.
+V switches camera. H hides or restores instruments. Drag to look or steer.
+M shows the system map. I toggles inertial flight. J opens Mission control.
+Use Manual for all controls. For smoother play, try Graphics > Low.
 
-Your browser's saved expedition is not included in this source export.
+To continue a save, use the same file or server address and browser profile.
+The standalone game and local server have separate saves.

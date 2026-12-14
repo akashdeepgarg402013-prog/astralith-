@@ -1,0 +1,851 @@
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  src: url(assets/fonts/barlow-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 600 900;
+  src: url(assets/fonts/barlow-latin-600-normal.woff2);
+}
+@font-face {
+  font-family: Condensed;
+  font-weight: 600;
+  src: url(assets/fonts/barlow-condensed-latin-600-normal.woff2);
+}
+@font-face {
+  font-family: Instruments;
+  src: url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2);
+}
+:root {
+  --mono: Instruments, monospace;
+  --deck: #0a121ddd;
+  --line: #cee2ff30;
+  --ink: #1d1714;
+  --mint: #ffad69;
+  --edge: clamp(16px, 2.35vw, 44px);
+  --panel: clamp(208px, 18.5vw, 293px);
+}
+* {
+  scrollbar-color: #788895 #121920;
+  scrollbar-width: thin;
+}
+body {
+  background: #07101a;
+  color: #f5f7fa;
+}
+#world {
+  cursor: grab;
+}
+#world:active {
+  cursor: grabbing;
+}
+#vignette {
+  background:
+    linear-gradient(180deg, #060e1db8, transparent 22%, transparent 82%, #020713a8),
+    radial-gradient(ellipse at center, transparent 56%, #01061442);
+}
+header {
+  padding: 14px var(--edge);
+  border: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.brand {
+  font:
+    600 15px Barlow,
+    sans-serif;
+  letter-spacing: 2.4px;
+  gap: 10px;
+  text-shadow: 0 1px 3px #0009;
+}
+.brand small {
+  display: none;
+}
+.mission-mark {
+  height: 36px;
+  width: 36px;
+}
+.topright {
+  gap: 6px;
+}
+.topright button,
+#operationsButton,
+#journalButton {
+  background: #0c152091;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 3px;
+  line-height: 1.15;
+}
+button {
+  border-radius: 3px;
+  background: #253648a8;
+}
+button:hover:not(:disabled),
+.topright button:hover,
+#operationsButton:hover,
+#journalButton:hover {
+  border-color: #d5e3f8a0;
+  background: #314453;
+}
+button.primary:hover:not(:disabled) {
+  background: #ffca91;
+}
+button.primary {
+  font-weight: 600;
+}
+#saveState,
+#graphicsStatus {
+  font: 10px var(--mono);
+  color: #d2dde8;
+}
+#graphicsStatus {
+  color: #ffba7b;
+}
+#saveState {
+  letter-spacing: 1px;
+  margin-right: 13px;
+}
+.location {
+  font: 10px var(--mono);
+  left: var(--edge);
+  top: 69px;
+  color: #eef4f9;
+  letter-spacing: 1px;
+  gap: 9px;
+  text-shadow:
+    0 1px 4px #030709,
+    0 0 14px #000;
+}
+#phase {
+  color: #fff;
+}
+.live {
+  background: #a4dfcf;
+  box-shadow: 0 0 9px #80e3d1;
+}
+body:has(#intro:not([hidden])) :is(#pause, footer, #compass, #telemetry, #saveState, .location, .mark-text) {
+  display: none;
+}
+body:has(#intro:not([hidden])) .brand small {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: 11px var(--mono);
+  color: white;
+  letter-spacing: 2.4px;
+}
+body:has(#intro:not([hidden])) header {
+  padding: 28px 4.4vw;
+}
+body:has(#intro:not([hidden])) .mission-mark {
+  width: 46px;
+  height: 46px;
+}
+body:has(#intro:not([hidden])) #vignette {
+  background:
+    linear-gradient(90deg, #030c17e6 0%, #06122199 30%, transparent 66%),
+    linear-gradient(0deg, #060e19cc, transparent 25%, transparent 76%, #09142870);
+}
+body:has(#intro[hidden]) :is(.site-info, .launch-caption) {
+  display: none;
+}
+#intro {
+  left: 6.5vw;
+  top: 50%;
+  transform: translateY(-49%);
+  max-width: 55vw;
+}
+.eyebrow,
+.launch-caption,
+.site-info,
+#arrivalHint,
+#buildCount {
+  font: 10px/1.4 var(--mono);
+  letter-spacing: 1.4px;
+}
+#intro .eyebrow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #ffb675;
+  font-size: clamp(10px, 0.86vw, 14px);
+  letter-spacing: 2.3px;
+}
+#intro .eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+#intro h1 {
+  font:
+    600 clamp(54px, 7.75vw, 156px)/0.97 Condensed,
+    sans-serif;
+  letter-spacing: -0.019em;
+  margin: 14px 0 19px;
+}
+#intro p {
+  font-size: clamp(16px, 1.43vw, 23px);
+  line-height: 1.5;
+  color: #e1e6eb;
+  max-width: 22em;
+  margin: 0 0 2em;
+}
+.launch-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.launch-buttons button {
+  font-size: clamp(15px, 1.15vw, 20px);
+  padding: 14px 21px;
+  gap: 38px;
+  border-radius: 3px;
+}
+#continue:not([hidden]) + #begin {
+  background: #101a24aa;
+  color: #f4f6f9;
+  border: 1px solid #d3e6ff77;
+  gap: 14px;
+}
+#continue:not([hidden]) + #begin:hover {
+  background: #273849;
+}
+#continue:not([hidden]) + #begin span {
+  display: none;
+}
+.launch-caption,
+.site-info {
+  position: absolute;
+  bottom: 5.5vh;
+  left: 4.6vw;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #d9e0eb;
+}
+.launch-caption span {
+  color: var(--mint);
+}
+.launch-caption i {
+  width: 40px;
+  height: 1px;
+  background: #c2d7e3a0;
+}
+.site-info {
+  right: 4.6vw;
+  left: auto;
+}
+.glass {
+  background: linear-gradient(112deg, #0b1421e0, #0e1929a8);
+  backdrop-filter: blur(8px);
+  border: 1px solid #d3e5f529;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px #03091115;
+}
+#mission,
+#contractTracker,
+#telemetry {
+  width: var(--panel);
+  max-height: calc(50vh - 72px);
+  padding: 15px 16px;
+  overflow: auto;
+}
+#mission {
+  left: var(--edge);
+  top: 103px;
+  max-height: calc(100vh - 196px);
+}
+#contractTracker {
+  left: auto;
+  right: var(--edge);
+  top: 69px;
+  bottom: auto;
+  max-height: calc(34vh - 58px);
+}
+#contractTracker strong {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 6px 0 0;
+}
+#contractTracker p {
+  font-size: 13px;
+  line-height: 1.3;
+}
+#contractTracker progress {
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+}
+#contractStatus {
+  font: 10px var(--mono);
+  color: #d3dce6;
+}
+#fieldAction,
+#claimReward {
+  padding: 7px 10px;
+  font-size: 13px;
+  border-radius: 2px;
+}
+#mission h2 {
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 600;
+  margin: 7px 0 9px;
+}
+#mission p {
+  color: #d7e1e7;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#mission button {
+  margin-top: 8px;
+  padding: 9px 11px;
+  display: flex;
+  justify-content: center;
+  font-size: 14px;
+}
+#mission .primary:disabled {
+  background: #36414b;
+  color: #d5dce5;
+  opacity: 1;
+}
+#moduleStatus {
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  color: #fff;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+#moduleStatus:empty {
+  display: none;
+}
+#moduleStatus:not(:empty) + button {
+  margin-top: 12px;
+}
+#mission:has(#moduleStatus:not(:empty)) #objectives {
+  display: none;
+}
+.objective {
+  font-size: 13px;
+  padding: 6px 0;
+}
+#compass,
+.temp svg,
+#telemetry > .eyebrow {
+  display: none;
+}
+#telemetry {
+  right: var(--edge);
+  bottom: 72px;
+  max-height: calc(66vh - 88px);
+  font-variant-numeric: tabular-nums;
+}
+#tempKind {
+  margin: 0;
+  color: #bacadb;
+}
+.temp {
+  font:
+    600 32px/1.05 Condensed,
+    sans-serif;
+  margin: 5px 0 7px;
+}
+.temp small {
+  font-size: 16px;
+  margin: 3px;
+  color: #ecf0f5;
+}
+.reading,
+.science-line {
+  font-size: 12px;
+}
+.meters {
+  margin-top: 10px;
+}
+.meters label {
+  margin-top: 6px;
+}
+.meters progress {
+  height: 3px;
+  margin-top: 4px;
+}
+#hp::-webkit-progress-value,
+#o2::-webkit-progress-value,
+#power::-webkit-progress-value {
+  background: #ade1d8;
+}
+.envfooter {
+  font: 10px var(--mono);
+  color: #c6d9e6;
+  margin-top: 10px;
+  padding-top: 9px;
+  letter-spacing: 0;
+}
+.science-line {
+  margin: 4px 0;
+  color: #c6d3e3;
+}
+#scienceReadings {
+  margin-top: 9px;
+  padding-top: 5px;
+}
+#power {
+  display: block;
+  height: 3px;
+}
+#waypoint {
+  z-index: 1;
+  max-width: 175px;
+  color: #ffe3b2;
+  filter: drop-shadow(0 1px 2px #0008);
+}
+#waypoint strong {
+  font:
+    600 14px/1.24 Barlow,
+    sans-serif;
+}
+#waypointDistance {
+  font: 11px var(--mono);
+}
+.waypoint-symbol {
+  height: 11px;
+  width: 11px;
+  margin-bottom: 7px;
+  border-color: #ffc77e;
+  background: #362a2070;
+}
+#radioMessage,
+#toast,
+#guidanceHint,
+#flightReadings,
+#fieldProgress,
+#scanProgress {
+  background: #0b1421d9;
+  pointer-events: none;
+  border-radius: 2px;
+  color: #eef3f8;
+  line-height: 1.4;
+  padding: 9px 14px;
+  font-size: 14px;
+  max-width: calc(100vw - var(--panel) * 2 - var(--edge) * 3);
+}
+#radioMessage {
+  top: 90px;
+  border-left: 2px solid #ffaf71;
+  width: min(440px, 36vw);
+}
+#toast {
+  width: max-content;
+  top: 94px;
+  bottom: auto;
+  text-align: center;
+  z-index: 3;
+}
+body:has(#toast[style*='opacity: 1']) #radioMessage {
+  visibility: hidden;
+}
+#guidanceHint {
+  bottom: 71px;
+  width: max-content;
+  max-width: min(470px, 39vw);
+  font-size: 13px;
+  color: #e6eef9;
+}
+#flightReadings {
+  left: var(--edge);
+  bottom: 72px;
+  transform: none;
+  width: var(--panel);
+  font: 11px var(--mono);
+  color: #b8cad8;
+  gap: 8px 14px;
+  justify-content: space-between;
+}
+#flightReadings b {
+  font:
+    600 22px Condensed,
+    sans-serif;
+}
+#driveMode {
+  color: #ffd19f;
+}
+#approachLabel {
+  border-top: 1px solid var(--line);
+  font: 10px var(--mono);
+  padding-top: 8px;
+}
+#scanProgress,
+#fieldProgress {
+  bottom: 146px;
+}
+#reticle {
+  font: 16px var(--mono);
+  transform: translate(-50%, -50%);
+  color: #fff9;
+  text-shadow: 0 0 4px #000;
+}
+footer {
+  min-height: 54px;
+  padding: 10px var(--edge);
+  border: 0;
+  gap: 12px;
+  color: #f1f5f9;
+}
+#controls,
+.footer-note {
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 5px black;
+  letter-spacing: 0;
+}
+#controls {
+  flex: 1;
+}
+kbd {
+  font: 10px var(--mono);
+  padding: 3px 6px;
+  color: #fff;
+  background: #10192799;
+}
+#arrival {
+  border-block: 6vh solid #05080d;
+  background: linear-gradient(0deg, #020812cc, transparent 32%);
+  padding-bottom: 24px;
+}
+#arrivalTitle {
+  font:
+    600 31px Condensed,
+    sans-serif;
+  letter-spacing: 2.5px;
+}
+#arrivalHint {
+  font-size: 12px;
+}
+body:has(#arrival:not([hidden]))
+  :is(
+    .glass,
+    #radioMessage,
+    #guidanceHint,
+    #flightReadings,
+    #waypoint,
+    #toast,
+    header,
+    .location,
+    footer,
+    #reticle
+  ),
+body:has(.clean)
+  :is(
+    .glass,
+    #radioMessage,
+    #guidanceHint,
+    #flightReadings,
+    #waypoint,
+    header,
+    .location,
+    footer,
+    #reticle,
+    #toast,
+    #vignette
+  ) {
+  display: none;
+}
+#loading {
+  background: #08121c;
+}
+#loading p {
+  font: 13px var(--mono);
+}
+dialog {
+  background: #101b28fa;
+  border-radius: 5px;
+}
+dialog::backdrop {
+  background: #020810aa;
+}
+dialog h2 {
+  font-weight: 600;
+}
+dialog p {
+  color: #d2dbe6;
+  line-height: 1.5;
+}
+@media (max-width: 1030px) {
+  .footer-note,
+  #saveState {
+    display: none;
+  }
+  #mission,
+  #telemetry,
+  #contractTracker {
+    padding: 12px;
+  }
+  .topright {
+    gap: 4px;
+  }
+  #intro p {
+    max-width: 40vw;
+  }
+}
+@media (max-height: 795px) {
+  #contractTracker p {
+    display: none;
+  }
+  #contractTracker {
+    padding-block: 11px;
+  }
+  #mission h2 {
+    font-size: 20px;
+  }
+  #telemetry {
+    padding-block: 12px;
+  }
+  #mission {
+    top: 90px;
+  }
+}
+@media (max-height: 665px) {
+  #telemetry {
+    font-size: 11px;
+    bottom: 62px;
+  }
+  .meters label {
+    margin-top: 4px;
+  }
+  .science-line {
+    margin: 3px 0;
+    font-size: 11px;
+  }
+  #tempKind,
+  .envfooter {
+    display: none;
+  }
+  #mission p {
+    font-size: 13px;
+  }
+  #mission button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  #mission h2 {
+    font-size: 18px;
+  }
+  #mission {
+    max-height: calc(100vh - 160px);
+  }
+  #flightReadings {
+    bottom: 64px;
+  }
+}
+@media (max-width: 750px) {
+  :root {
+    --panel: 175px;
+    --edge: 8px;
+  }
+  .brand {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .site-info {
+    display: none;
+  }
+  .launch-buttons button {
+    padding: 11px 14px;
+    gap: 14px;
+  }
+  #intro {
+    max-width: 90vw;
+  }
+  #intro h1 {
+    font-size: 13vw;
+  }
+  #intro p {
+    max-width: 85vw;
+  }
+  .topright button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  #graphicsStatus,
+  .brand small {
+    display: none !important;
+  }
+  #controls {
+    font-size: 10px;
+    max-width: none;
+  }
+  #mission p {
+    font-size: 12px;
+  }
+  #mission .eyebrow {
+    font-size: 9px;
+  }
+  #guidanceHint {
+    display: none;
+  }
+  #toast,
+  #radioMessage {
+    font-size: 12px;
+    max-width: 46vw;
+  }
+  #mission,
+  #telemetry {
+    padding: 9px;
+  }
+  #contractTracker {
+    display: none;
+  }
+}
+@media (max-width: 510px) {
+  .mark-text {
+    display: none;
+  }
+  #intro p {
+    font-size: 15px;
+  }
+  #intro h1 {
+    font-size: 15vw;
+  }
+  #mission,
+  #telemetry {
+    max-height: 36vh;
+  }
+  #telemetry {
+    bottom: 75px;
+  }
+  #mission {
+    top: 97px;
+  }
+  #toast,
+  #radioMessage {
+    left: 50%;
+    width: 85vw;
+    max-width: 85vw;
+  }
+  #flightReadings {
+    width: 160px;
+    max-width: 160px;
+  }
+  #controls {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+#destinationsPanel {
+  position: absolute;
+  left: var(--edge);
+  top: 92px;
+  bottom: 72px;
+  width: var(--panel);
+  max-height: 625px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#destinationsPanel p {
+  font-size: 13px;
+  line-height: 1.34;
+  margin: 0;
+}
+#routeList {
+  overflow: auto;
+  flex: 1;
+}
+#routeList button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  background: #0b172761;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 14px;
+  padding: 7px;
+}
+#routeList button:hover,
+#routeList .targeted {
+  background: #35516e;
+}
+#routeList span {
+  font: 11px var(--mono);
+  margin-left: auto;
+  color: #bdcfe1;
+}
+#routeList i {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+#exitMap {
+  font-size: 13px;
+  background: var(--mint);
+  color: #08121c;
+  font-weight: 600;
+}
+#exitMap:hover {
+  background: #ffd5b3;
+}
+body:has(#destinationsPanel:not([hidden]))
+  :is(#mission, #contractTracker, #telemetry, #radioMessage, #guidanceHint, #flightReadings) {
+  display: none;
+}
+body:has(.clean) #destinationsPanel:not([hidden]) {
+  display: flex;
+}
+#passageTrack {
+  height: 2px;
+  width: min(232px, 34vw);
+  background: #d5e3ed40;
+  margin-top: 13px;
+}
+#passageProgress {
+  display: block;
+  background: #ffaf69;
+  width: 0;
+  height: 100%;
+}
+#arrivalTitle,
+#arrivalHint {
+  text-shadow: 0 1px 5px #060e16;
+}
+#velocityRef {
+  font-size: 10px;
+  color: #c0d9e9;
+}
+#flightReadings {
+  width: min(265px, 26vw);
+  gap: 6px 7px;
+}
+#flightReadings #approachLabel {
+  width: 100%;
+}
+#flightReadings span:first-child {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+#flightReadings span:nth-child(2) {
+  text-align: right;
+}
+#flightReadings #driveMode {
+  margin-right: auto;
+}
+body:has(.clean) #arrival {
+  display: none;
+}

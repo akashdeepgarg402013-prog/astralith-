@@ -1,139 +1,102 @@
-# Astralith
+# Starfoundry · Odyssey Program · v10
 
-Desktop 3D browser game built with locally vendored Three.js 0.170.0. Start in a Himalayan workshop, assemble six spaceship components, board, fly freely through a shared solar system, land on terrestrial worlds, scan environments and survive heat, pressure and oxygen hazards. Three explicitly fictional worlds sit beyond Neptune at compressed gameplay distances; G opens a stylized galaxy view.
+Assemble a six-part lander at a Himalayan outpost, recover a lost satellite recorder and explore the Solar System. You can follow three story expeditions, take research contracts or fly to any world from the start of your first flight.
 
-## Run locally
+## Play
 
-Use Node 20+ for tests: `npm test`.
-Serve `dist/` with a static HTTP server (for example `python -m http.server 8000 --directory dist`) and open http://localhost:8000. Do not open index.html using file://. Requires desktop keyboard/mouse, a modern browser with WebGL 2 and hardware acceleration. No dependency install or build is needed.
+For the **single-file edition**, open the separately supplied `Starfoundry_v10_Play.html` in desktop Chrome or Edge. The game, model, fonts, textures and sound synthesis run offline. Use a keyboard, mouse and a browser with WebGL 2 and hardware acceleration.
+
+For the **source edition**, extract the archive and open a terminal in the folder containing `package.json`. With Node.js 22 or newer, run
+
+```sh
+npm run dev
+```
+
+Open [localhost on port 8000](http://localhost:8000). Stop the local server with Ctrl+C. There is no install or build step. If you have Python instead of Node, use `py -m http.server 8000 --bind 127.0.0.1 --directory dist` on Windows or substitute `python3` for `py` on macOS and Linux. The source edition loads ES modules and a JSON terrain file over HTTP, so opening `dist/index.html` directly will fail.
+
+## First flight
+
+1. Choose **New expedition**. Walk forward with **W** to the gold workbench marker. Press **E** and click each of the six modules. Choose **Return to outpost**.
+2. Follow the marker to the ship on the circular pad. Press **E** to launch.
+3. Press **T** to track Echo One. Wait for the ship to line up. If the route bends around Earth, let it steer and leave boost off. Thrust with **W**, then hold **Space** to brake. Make the last few units with short taps. Inside 6 units and below 2 units/s, press **B** and hold position for six seconds.
+4. Use **M** to select Earth. Fly toward it and watch the altitude and braking readout. Reach an altitude of 14 units or less at 8 units/s or slower, then press **E** to land. Approach the workbench and press **B** to deliver the recorder.
 
 ## Controls
 
-- WASD: walking; mouse drag: camera orbit; Space: gravity-scaled jumping; Shift: sprint/boost.
-- E: use nearby workbench, board ship, land, or return to orbit.
-- M: paused whole-system overview; G: paused Milky Way view; F: scan a surface or floating station.
-- In space drag to steer freely, W/S thrust, A/D strafe, Q/R vertical flight. Shift boosts; hold Space to brake. Landing requires altitude ≤14 and speed ≤8 compressed world units/s.
-- B: operate expedition equipment / debrief. J: Mission Control. Esc: pause. Field journal and help buttons are always available.
+| Input | Action |
+| --- | --- |
+| W A S D | Walk, drive the rover or thrust and strafe in flight |
+| Drag the scene, scroll wheel | Look or steer, adjust chase distance |
+| Shift, Space | Sprint or boost, jump on foot or apply braking thrust in space |
+| E | Use the bench, board, land, deploy a probe, close its feed or depart |
+| Q / R | Descend or ascend in flight and during atmospheric surveys |
+| V / H | Switch camera, hide or restore instruments |
+| I | Toggle assisted and inertial flight |
+| M / G | Pause for the system map or galaxy view |
+| [ / ] | Cycle destinations, including the mission objective |
+| T | Toggle heading tracking. Dragging cancels tracking |
+| F / B | Scan a sample, operate equipment or debrief |
+| J / Esc | Open Mission control, pause or close a dialog |
 
-Install all six modules from the workbench. Ship assembly requires proximity to the table; boarding requires proximity to the ship. On other worlds, return to the ship before leaving. Venus and all gas/ice giants now use remote instruments. No giant-planet station or solid walking surface remains. The crew stays in orbit; losing a probe retains transmitted samples. The Sun is approach-only. The cabin restores oxygen; Earth restores health. Death returns you to Earth with assembled modules and journal entries retained. Local browser saving checkpoints assembly, takeoff, scans and active flight every eight seconds. In-space position and orientation are restored; hazard meters are not persisted.
+**Assisted flight** starts each trip with automatic braking when you release thrust. **Inertial flight** preserves momentum as you turn. The Sun and planets pull on the ship, so the direction you face can differ from your direction of travel. Space overrides thrust in either mode. Choosing a destination turns the ship. You still control acceleration and braking. The stopping distance estimate assumes continuous braking and a clear path.
 
-## Scope and science
+The speed display names its reference. Braking near a planet matches its motion. On final approach to Echo One it matches the satellite. Landing clearance checks speed relative to the planet. The flight computer leads moving targets in assisted mode and steers around an intervening globe when possible. Watch your approach, especially at high speed. The map freezes orbital motion while you choose a destination.
 
-This is a prototype, not an astrophysics simulator or a complete Milky Way simulation. Sizes, distances, flight speeds, hazards and survival rates are compressed for play. Procedural textures are stylized. Ship modules are fixed, not freely engineered. All planets coexist in one continuous flight scene; landing enters a local surface or station scene. There is no seamless spherical descent, orbital mechanics, multiplayer or real-time ephemeris. Planet positions stay fixed; globe rotation is animated. The current thermal model illustrates distance-dependent stellar flux and finite protective capacity, not thermodynamic equilibrium. Planetary temperature values are representative; giant values refer to atmospheric levels. Earth uses a local 18 C outpost climate.
+Press **H** during launch or descent for an unobstructed view. Press **H** again to restore instruments. Launch and entry are automatic. Press **Esc** to pause them.
 
-NASA references:
-- https://science.nasa.gov/resource/solar-system-temperatures/
-- https://science.nasa.gov/solar-system/planets/
+## Fieldwork
 
-No extraterrestrial life is asserted as confirmed. Elysian, Cinder and Nivalis and their life descriptions are fictional.
+| Destination | What to do |
+| --- | --- |
+| Mercury and Mars | Walk to survey sites in your suit. Switch Mercury between day and night or Mars between clear and dusty conditions. Stay within 6 m of Odyssey to replenish oxygen and suit power. |
+| Venus | Drive a remote rover. The heat and pressure limit the survey window. |
+| Jupiter, Saturn, Uranus and Neptune | Descend with a remote probe and scan the upper, middle and deep layers. |
+| Sun | Watch the thermal load and turn back before the shield overheats. |
+| Elysian, Cinder and Nivalis | Explore three fictional worlds beyond Neptune. |
 
-## Assets
+A scan takes 2.4 seconds. Stay near the marker or within the selected atmospheric layer. Fieldwork and scans leave hazards active. Probe loss preserves transmitted samples, but a safe return objective requires closing the feed before the probe fails.
 
-The supplied `3d-person.zip` provided the embedded GLB character. Parent-space quaternion aiming corrects the arms-down idle pose. Procedural coordinated arm/leg motion handles walking, running and bent-knee jumps. Tests use the actual supplied bone hierarchy. The supplied Trekora project provided terrain.js, Ama Dablam height samples and meadow/bedrock textures. Original landscape credit text is retained in dist/assets/landscape-credits.txt. User-provided asset reuse permissions have not been independently established. Three.js's MIT license is in dist/vendor/LICENSE. Ship, workbench, vegetation, rocks, sky, planets and galaxy visuals are generated in code.
+**Mission control** also offers First Outpost on Mars, The Silent Courier on Venus and seven research contracts. Story rewards arrive after debrief. Claim completed research contracts and spend credits on oxygen, thermal protection, probe reinforcement or mobility. The field journal keeps your discoveries.
 
-## Validation
+## What changed in version 10
 
-Run `npm test` for environment, progression, expedition, transit, flight, model and supplied-rig tests. The main-game lifecycle test runs the actual orchestration against a fake renderer/DOM; it verifies wiring and saved progress, not pixels. The remote preview browser reports WebGL disabled; actual GPU rendering and end-to-end interactive play were not verified in that browser.
+- All eleven planets travel around the Sun on tilted circular tracks. Echo One travels around Earth. The orbital clock drives map positions, moving collisions, instrument readings and the satellite mission.
+- The position of the Himalayan outpost on the globe determines local sunlight. The sky and terrain change through twilight and night. Service lights illuminate the pad and workbench after sunset. Planetary shadows reduce direct sunlight and solar heating in space.
+- On crewed flights the ship stays in view between the launch pad and orbit. A second camera renders the curved horizon while the local terrain recedes. Atmospheric entries use a glowing wake around the shield. Mercury and Nivalis use a cold approach. A remote mission still changes to an instrument feed.
+- Flight checkpoints now include time, velocity, assist mode and guidance. The simulation pauses in both maps, dialogs and hidden tabs.
 
-## Environment update
+## Terrain and controls carried forward from version 9
 
-See SCIENCE.md for sources and modelling limits. Mercury and Mars have distinct generated landforms, local survey sites and optional night/dust scenarios. A procedural EVA suit shell covers the supplied character. Oxygen, suit power and thermal stress are managed during EVA; return to the ship umbilical to recharge. Venus uses a remote lander and gas/ice giants use cloud probes. Q/R change atmospheric survey depth, F records samples near markers or across three cloud layers, E ends the remote feed. Scenarios, timers and probe technology are illustrative, not live feeds or engineering predictions.
+- The Himalayan valley uses the supplied Ama Dablam relief with cliff, meadow, snow and gravel materials. The workbench, launch pad and service equipment have new geometry.
+- Sun-facing planetary shading combines mapped terrain, Earth night lights, clouds and atmospheric edges. The sky uses a star map. See [image sources and licenses](dist/assets/credits.txt) for observation-based and illustrative maps.
+- The explorer slows on slopes, collides with the lander and workshop, and jumps under local gravity. A speed-driven walk cycle bends the knees and aligns footfall audio with the stride. The follow camera moves closer when an obstacle blocks the view.
+- Spaceflight adds optional inertial motion, selectable headings, braking distance and a forward camera. Takeoff and landing use engine plumes, moving gear, dust and exterior shots. Turn **Sound** on to hear cabin vibration, footsteps, atmospheric wind and warnings.
 
-## Mission and movement update
+## Saves and performance
 
-J opens Mission Control. Seven contracts award credits and XP once; ranks advance from Cadet to Pathfinder. Four upgrade lines (oxygen, thermal insulation, probe reinforcement and mobility) each have three levels and persist locally. Contracts can be tracked in any order without locking planets. Surface/probe samples must be followed by a safe return for the applicable contract. Probe failure does not count as a safe extraction. Existing saves receive default career fields.
+The game checkpoints assembly and discoveries and autosaves every eight seconds of active play. To continue, reopen the same file or server address in the same browser profile. Local-file storage depends on browser settings. Changing the file location, address, port or profile may hide a save. The standalone and served versions have separate browser storage. Version 10 reads v8 and v9 checkpoints at the original orbital positions if the browser can access the same save key. A newly downloaded HTML file may have its own storage. Starting over replaces the current expedition after confirmation.
 
-F starts a 2.4-second scan. Leaving its position/layer interrupts it; environmental hazards continue. Scans use HUD feedback instead of automatically opening the journal. Arrival/departure sequences use exterior cameras, engine flames and a fade at the local-scene switch. They take eight seconds for arrival and six for departure (remote-feed close 2.4); Esc pauses them. Descent still switches to an instanced local scene, not a seamless spherical world.
+Flight checkpoints retain position, heading, momentum, orbital time and target selection. Surface and probe checkpoints resume in orbit with completed objectives and samples. Partial tasks, current life-support levels and camera settings reset. Graphics preferences are stored separately.
 
-Walking accelerates and decelerates; turning eases towards movement. Animation blends between idle, walking, running and jumping, with knee compression on touchdown. Holding Space no longer repeatedly triggers jumps. GPU visual/play-feel testing remains unavailable in the remote browser because WebGL is disabled.
+Start with **Balanced**. For sharper imagery and shadows try **High**. If movement stutters, choose **Low** to reduce resolution and scenery and disable sun shadows. The Graphics panel shows frame rate and draw calls. Performance depends on your GPU and resolution.
 
-### Movement refinement
-Walking now uses a wider stance, forward-bending knees with trailing lower legs,
-stronger opposing arm swings, and a stride cadence driven by movement speed.
-Walking/sprinting speeds are 2.6/5.5 world units per second before boot upgrades.
-Flight uses assisted acceleration and automatic braking when controls are released,
-smoothed heading changes, turn banking, and a damped chase camera. This is an
-accessible flight controller, not a simulation of orbital inertia.
-Rig trajectory and flight-controller regression tests run with `npm test`.
-Visual playtesting remains necessary: the development browser has no WebGL support.
+## Simulation limits
 
-### Terrain and arrival detail
-Mercury, Mars and Venus use generated mineral color, bump and roughness maps on
-terrain and rocks. Surface geometry and collision elevations remain unchanged.
-Crewed arrivals use an eight-second cinematic with a 42-unit powered descent,
-final braking, altitude readout, low dust arcs, settling motion and engine shutdown.
-Scene switching is still hidden by a fade; this is not seamless orbital-to-surface
-rendering. Engine plumes also appear while flight controls are held.
-Visual playtesting remains necessary; automated tests do not verify appearance.
+Sizes, travel distances, speeds and survival times are compressed. Planet positions follow a scaled circular model. Inertial mode uses scaled inverse-square attraction outside each body. The ship crosses two matched 3D scenes during automatic ascent and descent. Exploration is limited to the modeled landing regions. The galaxy view is a stylized overview. Off-world terrain, weather scenarios and mission hardware are authored for the game. See [SCIENCE.md](SCIENCE.md) for the assumptions and references.
 
-### Detailed models and adjustable graphics
-The Odyssey model now has a paneled pressure hull, window band, insulated tanks,
-open engine bells, cooling rings, radiators, an access ladder and retracting legs.
-Static parts are batched by material; the six assembly modules remain independent.
-The EVA suit follows the supplied character's skeleton, with a gold visor,
-articulated limbs, backpack, hoses, gloves and boots. Walking still uses procedural
-animation; no motion-capture clips have been added.
+## Editing, tests and export
 
-Open **Graphics** in the top bar. Presets apply immediately and persist separately
-from expedition saves. Balanced is the default for the requested integrated-GPU
-laptop target; Low trades resolution and shadows for lower rendering cost.
+The readable game source lives in `dist/`. Start at `game.js` for scene changes and controls. Look in `pilot.js` and `avatar-motion.js` for movement, `flight-motion.js` for steering, `solar-system.js` for orbits, `passage.js` for the camera and scale transition, `daylight.js` for local sunlight, `orbital-view.js` for planetary rendering and `landscape.js` and `planet-scenes.js` for terrain. Styles are in `style.css` and `flight-deck.css`. Reload the page after edits.
 
-| Setting | Low | Balanced | High |
-| --- | --- | --- | --- |
-| Pixel ratio cap | 0.8 | 1.25 | 1.75 |
-| Sun shadow map | Disabled | 1024 | 2048 |
-| Surface grid subdivisions | 90 | 140 | 180 |
-| Scenery / particles | Reduced | Moderate | Full |
+Use `npm test` to run the automated suite. It covers movement, gravity, braking, cameras, transitions, survival, missions, saves, asset paths and the supplied character rig. The lifecycle test uses a mock renderer and checks satellite recovery from ten orbital phases, including an obstructed approach. Separately, browser checks used Chromium with software WebGL to render launches, atmospheric entry, landing, and the outpost through a day and night cycle, then exercise offline assembly and save recovery. These checks do not measure performance on your laptop.
 
-These settings are performance controls, not FPS guarantees. Trees and surface
-rocks use instancing, while static spacecraft details use material batching.
-Reflections are generated lighting approximations, not ray tracing. Procedural
-models, textures and planet atmospheres are artistic, not photographic scans.
-The Graphics panel reports FPS and draw calls. Mission state, probe position and
-survey sites survive quality switching. Existing expedition saves remain valid.
+To regenerate the standalone HTML after editing, run these optional commands from the project folder.
 
-Validation includes geometry budgets, rig transforms, gear motion and quality
-switching tests. Offline model renders checked silhouettes and revealed a cockpit
-surface overlap that was corrected. They do not represent browser performance or
-final in-game lighting. Live WebGL playtesting remains unavailable in the current
-cloud browser; test movement, landing and presets on the target laptop.
+```sh
+npm install --no-save esbuild@0.28.2
+npm run export
+```
 
+The exporter writes `Starfoundry_v10_Play.html` to this folder. It embeds local assets and their credits. Only this optional export step needs esbuild.
 
-### Expeditions and controlled approaches
-
-Three authored expeditions now sit above the research contracts in **Mission Control (J)**.
-All worlds remain open; tracking an expedition adds a gold waypoint and a current-stage hint.
-Selecting a research contract switches tracking back to the original contract system.
-
-| Expedition | Play sequence | Reward |
-| --- | --- | --- |
-| Echo One | Build/launch, approach the silent satellite, brake below 2 units/s within 6 units, recover its recorder with B, land on Earth, debrief with B at the workbench | 240 credits / 200 XP |
-| First Outpost | Land on Mars, unfold/calibrate a physical station with B, scan layered sediments with F, launch safely, return to Earth for debrief | 360 credits / 300 XP |
-| The Silent Courier | Deploy the Venus rover, restore a damaged lander link with B, verify a pressure sample with F, close the feed before rover failure, debrief on Earth | 420 credits / 360 XP |
-
-Fieldwork takes time. Movement, jumping, changing the tracked objective or leaving the scene
-interrupts it. Hazards continue during fieldwork; modal dialogs pause the game. Previously
-recorded samples may be rescanned for a story objective. Probe failure preserves transmitted
-records but does not satisfy a safe-departure objective. Redeploy a probe and close its feed
-safely to retry that stage. Debrief awards each expedition once, and progress/radio history
-survive reloads alongside existing career saves. In-progress timers are not checkpointed.
-Surface checkpoint resume still places the crew in orbit, so an unfinished surface objective
-requires another descent. Completed stages remain completed.
-
-Space now displays speed, altitude and landing clearance. **Space overrides thrust to brake**;
-E begins descent only within 14 units and at or below 8 units/s. High-speed impacts damage the
-ship instead of acting as a free brake. The exterior approach moves toward the planet before
-the existing fade/local descent. Atmospheric entry glow is an artistic effect; the scale and
-flight controller remain game abstractions. Landing has not become a seamless spherical world.
-
-Turn on **Sound** for procedural cabin engine vibration, suit footsteps, atmospheric wind and
-low-oxygen/heat/integrity alarms. Airless locations have no wind. Thermal stress brightens the
-heat shield and produces a pulsing screen warning. Audio silences when paused or viewing maps.
-The Venus rover damage balance permits the rescue route without mandatory upgrades, but its
-operating window is finite; equipment upgrades still improve the margin.
-
-Mission props are batched by material and use no extra texture downloads or postprocessing.
-Low/Balanced/High graphics remain available. Live animation quality, audio mix, HUD placement
-and frame rate still need a real WebGL laptop check; automated tests cannot establish these.
-#   A s t r a l i t h  
- 
+The original character model, elevation samples and two landscape maps came with the supplied project. Their reuse rights have not been independently verified. Keep the [landscape credits](dist/assets/landscape-credits.txt), [Three.js license](dist/vendor/LICENSE), font licenses and [asset credits](dist/assets/credits.txt) with the project.

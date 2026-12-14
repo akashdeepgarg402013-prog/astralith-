@@ -1,0 +1,68 @@
+STARFOUNDRY  /  Asset credits
+
+The supplied v8 project includes the explorer model (person.glb), Trekora
+terrain data and two landscape maps. The original landscape credit file
+describes the larger asset set in its source project. The game uses
+amaDablamRelief.json, meadow.webp and bedrock.webp from that set.
+
+Space imagery
+
+Earth day map — Blue Marble Next Generation, July 2004, NASA Earth
+Observatory. Encoded at 4096 x 2048 for the game.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/
+
+Earth night lights — Black Marble 2016, NASA Earth Observatory.
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+
+clouds.png — earth_clouds_1024.png from Three.js r170 examples.
+https://github.com/mrdoob/three.js/blob/r170/examples/textures/planets/earth_clouds_1024.png
+Three.js and loader utilities are included under the MIT license in vendor/LICENSE.
+
+stars.webp — NASA Scientific Visualization Studio, Deep Star Maps 2020,
+Ernie Wright. The 4K starmap was converted from EXR to WebP for the sky dome.
+https://svs.gsfc.nasa.gov/4851/
+
+Mercury — PIA12397, NASA, Johns Hopkins University Applied Physics
+Laboratory, Carnegie Institution of Washington, USGS and Arizona State
+University. A shader fills dark gaps using other areas of the same map.
+https://science.nasa.gov/photojournal/full-global-mercury-mosaic/
+
+Venus — Magellan radar imagery, NASA/JPL/Caltech, seen through an
+illustrative, mostly opaque cloud layer.
+https://science.nasa.gov/3d-resources/venus/
+
+Mars — NASA/JPL and Caltech, Viking imagery processed at USGS.
+https://science.nasa.gov/3d-resources/mars/
+
+Jupiter — JPL and Caltech, based on Voyager imagery.
+https://science.nasa.gov/3d-resources/jupiter/
+
+Saturn — illustrative texture from the JPL/Caltech planetary map collection.
+https://science.nasa.gov/3d-resources/saturn/
+
+Neptune — illustrative map by Don Davis and JPL/Caltech.
+https://science.nasa.gov/3d-resources/neptune/
+
+The Sun, Uranus, Saturn's rings and fictional worlds use procedural shaders.
+Rotation, coloration, lighting, city brightness, haze, cloud motion and
+surface sites are artistic approximations. No agency endorsement is implied.
+
+New terrestrial material maps
+
+The following are Poly Haven assets, used under CC0 and encoded as WebP.
+https://polyhaven.com/license
+ground/sky.webp — https://polyhaven.com/a/kloppenheim_06
+ground/concrete.webp — https://polyhaven.com/a/concrete_floor_02
+ground/dirt.webp — https://polyhaven.com/a/sandy_gravel
+ground/gravel.webp — https://polyhaven.com/a/rocky_trail
+ground/hill.webp — https://polyhaven.com/a/cliff_side
+ground/snow.webp — https://polyhaven.com/a/snow_01
+ground/trail.webp — https://polyhaven.com/a/aerial_rocks_01
+
+Fonts
+
+Barlow, Barlow Condensed and IBM Plex Mono from Fontsource, distributed
+under the SIL Open Font License. License files are in assets/fonts.
+https://fontsource.org/fonts/barlow
+https://fontsource.org/fonts/barlow-condensed
+https://fontsource.org/fonts/ibm-plex-mono
