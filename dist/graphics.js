@@ -36,7 +36,7 @@ export const presets = {
 };
 export function readGraphics(storage) {
   try {
-    const key = storage.getItem('starfoundry-graphics');
+    const key = storage.getItem('Astralith-graphics');
     return Object.hasOwn(presets, key) ? key : 'balanced';
   } catch {
     return 'balanced';

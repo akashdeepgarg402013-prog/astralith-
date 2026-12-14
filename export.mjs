@@ -57,5 +57,5 @@ if (
   !html.includes('data:font/woff2')
 )
   throw new Error('No asset resolver');
-writeFileSync('Starfoundry_v10_Play.html', html);
+writeFileSync('Astralith_v10_Play.html', html);
 console.log(html.length);

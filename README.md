@@ -1,10 +1,10 @@
-# Starfoundry · Odyssey Program · v10
+# Astralith · Odyssey Program · v10
 
 Assemble a six-part lander at a Himalayan outpost, recover a lost satellite recorder and explore the Solar System. You can follow three story expeditions, take research contracts or fly to any world from the start of your first flight.
 
 ## Play
 
-For the **single-file edition**, open the separately supplied `Starfoundry_v10_Play.html` in desktop Chrome or Edge. The game, model, fonts, textures and sound synthesis run offline. Use a keyboard, mouse and a browser with WebGL 2 and hardware acceleration.
+For the **single-file edition**, open the separately supplied `Astralith_v10_Play.html` in desktop Chrome or Edge. The game, model, fonts, textures and sound synthesis run offline. Use a keyboard, mouse and a browser with WebGL 2 and hardware acceleration.
 
 For the **source edition**, extract the archive and open a terminal in the folder containing `package.json`. With Node.js 22 or newer, run
 
@@ -97,6 +97,6 @@ npm install --no-save esbuild@0.28.2
 npm run export
 ```
 
-The exporter writes `Starfoundry_v10_Play.html` to this folder. It embeds local assets and their credits. Only this optional export step needs esbuild.
+The exporter writes `Astralith_v10_Play.html` to this folder. It embeds local assets and their credits. Only this optional export step needs esbuild.
 
 The original character model, elevation samples and two landscape maps came with the supplied project. Their reuse rights have not been independently verified. Keep the [landscape credits](dist/assets/landscape-credits.txt), [Three.js license](dist/vendor/LICENSE), font licenses and [asset credits](dist/assets/credits.txt) with the project.

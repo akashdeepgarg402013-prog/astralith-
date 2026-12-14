@@ -1,14 +1,14 @@
-STARFOUNDRY  /  ODYSSEY PROGRAM                                    v10.0
+Astralith  /  ODYSSEY PROGRAM                                    v10.0
 
 PLAY THE SOURCE EDITION
-1. Extract the ZIP. Open the Starfoundry folder containing package.json.
+1. Extract the ZIP. Open the Astralith folder containing package.json.
 2. In that folder, open a terminal and run npm run dev with Node.js 22+.
 3. Visit http://localhost:8000 in a desktop browser with WebGL 2 enabled.
 4. To stop the server, press Ctrl+C in the terminal.
 
 The game runs directly from dist/ with no install or build. Opening
 dist/index.html directly will block its modules. If you downloaded the
-separate Starfoundry_v10_Play.html, just double-click that file instead.
+separate Astralith_v10_Play.html, just double-click that file instead.
 
 FIRST FLIGHT
 Choose New expedition. Walk forward toward the workbench with W, press E,

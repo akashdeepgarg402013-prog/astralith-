@@ -1,4 +1,4 @@
-STARFOUNDRY  /  Asset credits
+Astralith  /  Asset credits
 
 The supplied v8 project includes the explorer model (person.glb), Trekora
 terrain data and two landscape maps. The original landscape credit file

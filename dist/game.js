@@ -448,7 +448,7 @@ function beep(f = 440) {
 function save() {
   try {
     localStorage.setItem(
-      'starfoundry-v1',
+      'Astralith-v1',
       JSON.stringify({
         orbitalTime: readOrbitalTime(),
         momentum: state.mode === 'space' ? flightMotion.velocity.toArray() : null,
@@ -611,7 +611,7 @@ function start(resume = false) {
   $('reticle').hidden = false;
   if (resume) {
     try {
-      const s = JSON.parse(localStorage.getItem('starfoundry-v1'));
+      const s = JSON.parse(localStorage.getItem('Astralith-v1'));
       refreshSystem(s.orbitalTime, true);
       Object.assign(state, restoreProgress(s.career));
       state.expeditions = restoreExpeditions(s.expeditions);
@@ -679,7 +679,7 @@ $('begin').onclick = () => {
 };
 $('continue').onclick = () => start(true);
 try {
-  $('continue').hidden = !localStorage.getItem('starfoundry-v1');
+  $('continue').hidden = !localStorage.getItem('Astralith-v1');
 } catch {}
 function interact() {
   if (transit || systemView || galaxyOpen) return;
@@ -1236,7 +1236,7 @@ $('sound').onclick = () => {
 $('reset').onclick = () => {
   if (confirm('Erase this browser’s expedition and start again?')) {
     try {
-      localStorage.removeItem('starfoundry-v1');
+      localStorage.removeItem('Astralith-v1');
     } catch {}
     location.reload();
   }
@@ -2131,7 +2131,7 @@ function setGraphics(value) {
   landingDustGeometry.setDrawRange(0, Math.floor(180 * graphics.particles));
   renderer.setSize(innerWidth, innerHeight);
   try {
-    localStorage.setItem('starfoundry-graphics', graphicsKey);
+    localStorage.setItem('Astralith-graphics', graphicsKey);
   } catch {}
   $('graphicsPreset').value = graphicsKey;
   $('graphicsDescription').textContent =
